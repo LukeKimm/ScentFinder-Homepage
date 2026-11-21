@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scent Price Finder — the lowest perfume price, first</title>
+<meta name="description" content="Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once and shows the lowest price first. Free for iPhone, iPad and Mac.">
+<meta name="theme-color" content="#14111b">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scent Price Finder">
+<meta property="og:description" content="Search fragrance discounters in the US, UK, Canada and Europe at once and see the lowest price first.">
+<meta property="og:image" content="img/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14111b;
+    --bg-2: #1c1826;
+    --line: #2d283a;
+    --text: #efeaf7;
+    --muted: #a39cb3;
+    --lav: #b9a6ff;
+    --gold: #d6a54b;
+    --radius: 18px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--lav); text-underline-offset: 3px; }
+  a:hover { color: #d3c8ff; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  header.top img { width: 32px; height: 32px; border-radius: 8px; }
+  header.top .name { font-weight: 600; letter-spacing: -0.01em; }
+  header.top nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; }
+  header.top nav a { color: var(--muted); text-decoration: none; }
+  header.top nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; text-align: center; }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  .hero h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 28px 0 0;
+  }
+  .rule { width: 56px; height: 2px; background: var(--gold); margin: 22px auto; border: 0; }
+  .hero p.lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 19px); max-width: 620px; margin: 0 auto; }
+
+  /* Download */
+  .download { padding: 8px 0 24px; text-align: center; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 22px; border-radius: 14px;
+    text-decoration: none; min-width: 220px; justify-content: center;
+  }
+  .btn small { display: block; font-size: 12px; line-height: 1.2; opacity: .75; }
+  .btn strong { display: block; font-size: 18px; line-height: 1.25; font-weight: 600; }
+  .btn.primary { background: var(--text); color: #14111b; }
+  .btn.primary:hover { background: #fff; color: #14111b; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--muted); cursor: default; }
+  .btn svg { width: 26px; height: 26px; flex: none; }
+  .platforms { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  /* Screens */
+  .screens { padding: 48px 0 24px; }
+  .strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .strip figure { margin: 0; }
+  .strip img {
+    width: 100%; height: auto; display: block;
+    border-radius: 26px; border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .strip figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
+
+  /* Sections */
+  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+  section.block h2 {
+    font-family: Fraunces, Georgia, serif; font-weight: 500;
+    font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px;
+  }
+  section.block .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { font-size: 16px; margin: 0 0 6px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .k { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  ol.steps li { counter-increment: s; border-left: 2px solid var(--line); padding: 2px 0 2px 18px; }
+  ol.steps li::before { content: "0" counter(s); display: block; color: var(--gold); font-family: Fraunces, Georgia, serif; font-size: 22px; margin-bottom: 6px; }
+  ol.steps b { display: block; margin-bottom: 4px; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .note p { color: var(--muted); margin: 0 0 12px; }
+  .note p:last-child { margin: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 20px; margin-left: auto; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .strip { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+    .strip figure { scroll-snap-align: center; }
+    .grid, ol.steps, .two { grid-template-columns: 1fr; }
+    header.top nav { display: none; }
+    footer .links { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .icon { animation: rise .7s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/icon-192.png" alt="" width="32" height="32">
+    <span class="name">Scent Price Finder</span>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#disclosure">Disclosure</a>
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="icon" src="img/icon-512.png" alt="Scent Price Finder app icon" width="96" height="96">
+      <h1>The lowest perfume price, first.</h1>
+      <hr class="rule">
+      <p class="lead">Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once, keeps boxed bottles, testers and decants apart, and shows you where the same bottle costs the least.</p>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="btns">
+        <a class="btn primary" href="https://apps.apple.com/app/id6831999704" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <span class="btn ghost" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8zm10.6 10.8 2.9 2.9-11.6 6.6 8.7-9.5zm0-2-8.7-9.5 11.6 6.6-2.9 2.9zm3.9-1.8 3.2 1.8c.9.5.9 1.5 0 2l-3.3 1.9-3.1-3 3.2-2.7z"/></svg>
+          <span><small>Coming soon to</small><strong>Google Play</strong></span>
+        </span>
+      </div>
+      <p class="platforms">Free · iPhone, iPad and Mac · Android in testing · English and Korean</p>
+    </div>
+  </section>
+
+  <section class="screens" aria-label="Screenshots">
+    <div class="wrap">
+      <div class="strip">
+        <figure>
+          <picture><source srcset="img/search.webp" type="image/webp"><img src="img/search.jpg" alt="Search screen showing the lowest price card for a fragrance" width="660" height="1434" loading="lazy"></picture>
+          <figcaption>Lowest price for your filters</figcaption>
+        </figure>
+        <figure>
+          <picture><source srcset="img/results.webp" type="image/webp"><img src="img/results.jpg" alt="Results list comparing prices for the same fragrance across stores" width="660" height="1434" loading="lazy"></picture>
+          <figcaption>Every store on one screen</figcaption>
+        </figure>
+        <figure>
+          <picture><source srcset="img/favorites.webp" type="image/webp"><img src="img/favorites.jpg" alt="Favorites screen with price history charts" width="660" height="1434" loading="lazy"></picture>
+          <figcaption>Price charts for favorites</figcaption>
+        </figure>
+        <figure>
+          <picture><source srcset="img/alerts.webp" type="image/webp"><img src="img/alerts.jpg" alt="Restock alert settings" width="660" height="1434" loading="lazy"></picture>
+          <figcaption>Restock alerts</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <h2>Built for people who buy fragrance online</h2>
+      <p class="sub">Discounter prices change daily and the same name can mean a 100 ml bottle, a tester or a 2 ml decant. Scent Price Finder sorts that out before it shows you a price.</p>
+      <div class="grid">
+        <div class="card"><span class="k">Compare</span><h3>One search, many stores</h3><p>Checks discounters in the US, UK, Canada and Europe in parallel and puts every price on one screen.</p></div>
+        <div class="card"><span class="k">Accuracy</span><h3>Like for like</h3><p>Boxed, tester, unboxed, decant and gift sets are kept apart, with size, concentration and price per ml.</p></div>
+        <div class="card"><span class="k">Coupons</span><h3>Real checkout prices</h3><p>When a store shows a coupon price anyone can use, that is the price you see. EU prices are marked with or without VAT.</p></div>
+        <div class="card"><span class="k">Watch</span><h3>Favorites and price history</h3><p>Save a fragrance with its size and type and see how its lowest price moves over time.</p></div>
+        <div class="card"><span class="k">Alerts</span><h3>Restock alerts</h3><p>Tap the bell on a sold-out item and get a notification the moment it is back in stock, even with the app closed.</p></div>
+        <div class="card"><span class="k">Notes</span><h3>Bottle photo and notes</h3><p>The lowest price card shows the bottle and its notes, with one-tap links to Fragrantica and Parfumo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">The app reads public product pages the same way your browser would, on your device.</p>
+      <ol class="steps">
+        <li><b>Search a house and fragrance</b><span>Suggestions appear as you type, in English or Korean.</span></li>
+        <li><b>Pick your filters</b><span>Size, concentration, boxed or tester, and your currency.</span></li>
+        <li><b>Buy at the store</b><span>Tap a result to open that store’s page and check out there with your own account.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="disclosure">
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <div class="two">
+        <div class="card note">
+          <span class="k">Independent</span>
+          <p>Scent Price Finder does not sell anything. Purchases happen on each store’s own website.</p>
+          <p>Prices are item prices. Shipping, duties and taxes are not included.</p>
+          <p>Search history, favorites and settings stay on your device.</p>
+        </div>
+        <div class="card note">
+          <span class="k">Affiliate disclosure</span>
+          <p>Some store links in the app or on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you.</p>
+          <p>Affiliate relationships never change the order of results. Results are always sorted by price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Scent Price Finder · Made by Taekyung Kim</span>
+    <div class="links">
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/privacy">Privacy Policy</a>
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support">Support</a>
+      <a href="mailto:rlaxorud0331@gmail.com">Contact</a>
+      <a href="https://apps.apple.com/app/id6831999704">App Store</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
