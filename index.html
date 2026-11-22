@@ -8,14 +8,32 @@
 <meta name="theme-color" content="#14111b">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://lukekimm.github.io/ScentFinder-Homepage/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scent Price Finder">
 <meta property="og:description" content="Search fragrance discounters in the US, UK, Canada and Europe at once and see the lowest price first.">
-<meta property="og:image" content="img/icon-512.png">
+<meta property="og:image" content="https://lukekimm.github.io/ScentFinder-Homepage/img/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script>
+  // Pick the language before first paint so the page doesn't flash the wrong one.
+  (function () {
+    var lang = 'en';
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('sf-lang'); } catch (e) {}
+      if (q === 'ko' || q === 'en') lang = q;
+      else if (saved === 'ko' || saved === 'en') lang = saved;
+      else if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) lang = 'ko';
+    } catch (e) {}
+    document.documentElement.lang = lang;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #14111b;
@@ -27,15 +45,18 @@
     --gold: #d6a54b;
     --radius: 18px;
     --max: 1040px;
+    --serif: Fraunces, Georgia, serif;
   }
+  html:lang(ko) { --serif: Fraunces, "Noto Serif KR", Georgia, serif; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 16px/1.6 Inter, "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
   }
+  html:lang(ko) body { line-height: 1.7; word-break: keep-all; }
   a { color: var(--lav); text-underline-offset: 3px; }
   a:hover { color: #d3c8ff; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
@@ -49,17 +70,27 @@
   header.top nav a { color: var(--muted); text-decoration: none; }
   header.top nav a:hover { color: var(--text); }
 
+  /* Language switch */
+  .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-left: 12px; flex: none; }
+  .lang-switch button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; line-height: 1; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-switch button:hover { color: var(--text); }
+  .lang-switch button[aria-pressed="true"] { background: var(--text); color: #14111b; font-weight: 600; }
+
   /* Hero */
   .hero { padding: 72px 0 40px; text-align: center; }
   .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
   .hero h1 {
-    font-family: Fraunces, Georgia, serif;
+    font-family: var(--serif);
     font-weight: 600;
     font-size: clamp(36px, 6vw, 60px);
     line-height: 1.08;
     letter-spacing: -0.02em;
     margin: 28px 0 0;
   }
+  html:lang(ko) .hero h1 { line-height: 1.25; }
   .rule { width: 56px; height: 2px; background: var(--gold); margin: 22px auto; border: 0; }
   .hero p.lead { color: var(--muted); font-size: clamp(17px, 2.2vw, 19px); max-width: 620px; margin: 0 auto; }
 
@@ -95,9 +126,10 @@
   /* Sections */
   section.block { padding: 64px 0; border-top: 1px solid var(--line); }
   section.block h2 {
-    font-family: Fraunces, Georgia, serif; font-weight: 500;
+    font-family: var(--serif); font-weight: 500;
     font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px;
   }
+  html:lang(ko) section.block h2 { font-weight: 600; }
   section.block .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
@@ -125,6 +157,7 @@
     .strip figure { scroll-snap-align: center; }
     .grid, ol.steps, .two { grid-template-columns: 1fr; }
     header.top nav { display: none; }
+    .lang-switch { margin-left: auto; }
     footer .links { margin-left: 0; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -138,60 +171,64 @@
 <header class="top">
   <div class="wrap">
     <img src="img/icon-192.png" alt="" width="32" height="32">
-    <span class="name">Scent Price Finder</span>
+    <span class="name" data-i18n="name">Scent Price Finder</span>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#disclosure">Disclosure</a>
-      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support">Support</a>
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#disclosure" data-i18n="navDisclosure">Disclosure</a>
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support" data-i18n="support">Support</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <img class="icon" src="img/icon-512.png" alt="Scent Price Finder app icon" width="96" height="96">
-      <h1>The lowest perfume price, first.</h1>
+      <img class="icon" src="img/icon-512.png" alt="Scent Price Finder app icon" data-i18n-alt="altIcon" width="96" height="96">
+      <h1 data-i18n="h1">The lowest perfume price, first.</h1>
       <hr class="rule">
-      <p class="lead">Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once, keeps boxed bottles, testers and decants apart, and shows you where the same bottle costs the least.</p>
+      <p class="lead" data-i18n="lead">Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once, keeps boxed bottles, testers and decants apart, and shows you where the same bottle costs the least.</p>
     </div>
   </section>
 
   <section class="download" id="download">
     <div class="wrap">
       <div class="btns">
-        <a class="btn primary" href="https://apps.apple.com/app/id6831999704" rel="noopener">
+        <a class="btn primary app-store" href="https://apps.apple.com/app/id6831999704" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-          <span><small>Download on the</small><strong>App Store</strong></span>
+          <span><small data-i18n="asSmall">Download on the</small><strong>App Store</strong></span>
         </a>
         <span class="btn ghost" aria-disabled="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8-9.6-9.8zm10.6 10.8 2.9 2.9-11.6 6.6 8.7-9.5zm0-2-8.7-9.5 11.6 6.6-2.9 2.9zm3.9-1.8 3.2 1.8c.9.5.9 1.5 0 2l-3.3 1.9-3.1-3 3.2-2.7z"/></svg>
-          <span><small>Coming soon to</small><strong>Google Play</strong></span>
+          <span><small data-i18n="gpSmall">Coming soon to</small><strong>Google Play</strong></span>
         </span>
       </div>
-      <p class="platforms">Free · iPhone, iPad and Mac · Android in testing · English and Korean</p>
+      <p class="platforms" data-i18n="platforms">Free · iPhone, iPad and Mac · Android in testing · English and Korean</p>
     </div>
   </section>
 
-  <section class="screens" aria-label="Screenshots">
+  <section class="screens" aria-label="Screenshots" data-i18n-aria="ariaScreens">
     <div class="wrap">
       <div class="strip">
         <figure>
-          <picture><source srcset="img/search.webp" type="image/webp"><img src="img/search.jpg" alt="Search screen showing the lowest price card for a fragrance" width="660" height="1434" loading="lazy"></picture>
-          <figcaption>Lowest price for your filters</figcaption>
+          <picture><source srcset="img/search.webp" type="image/webp"><img src="img/search.jpg" alt="Search screen showing the lowest price card for a fragrance" data-i18n-alt="altSearch" width="660" height="1434" loading="lazy"></picture>
+          <figcaption data-i18n="capSearch">Lowest price for your filters</figcaption>
         </figure>
         <figure>
-          <picture><source srcset="img/results.webp" type="image/webp"><img src="img/results.jpg" alt="Results list comparing prices for the same fragrance across stores" width="660" height="1434" loading="lazy"></picture>
-          <figcaption>Every store on one screen</figcaption>
+          <picture><source srcset="img/results.webp" type="image/webp"><img src="img/results.jpg" alt="Results list comparing prices for the same fragrance across stores" data-i18n-alt="altResults" width="660" height="1434" loading="lazy"></picture>
+          <figcaption data-i18n="capResults">Every store on one screen</figcaption>
         </figure>
         <figure>
-          <picture><source srcset="img/favorites.webp" type="image/webp"><img src="img/favorites.jpg" alt="Favorites screen with price history charts" width="660" height="1434" loading="lazy"></picture>
-          <figcaption>Price charts for favorites</figcaption>
+          <picture><source srcset="img/favorites.webp" type="image/webp"><img src="img/favorites.jpg" alt="Favorites screen with price history charts" data-i18n-alt="altFavorites" width="660" height="1434" loading="lazy"></picture>
+          <figcaption data-i18n="capFavorites">Price charts for favorites</figcaption>
         </figure>
         <figure>
-          <picture><source srcset="img/alerts.webp" type="image/webp"><img src="img/alerts.jpg" alt="Restock alert settings" width="660" height="1434" loading="lazy"></picture>
-          <figcaption>Restock alerts</figcaption>
+          <picture><source srcset="img/alerts.webp" type="image/webp"><img src="img/alerts.jpg" alt="Restock alert settings" data-i18n-alt="altAlerts" width="660" height="1434" loading="lazy"></picture>
+          <figcaption data-i18n="capAlerts">Restock alerts</figcaption>
         </figure>
       </div>
     </div>
@@ -199,45 +236,45 @@
 
   <section class="block" id="features">
     <div class="wrap">
-      <h2>Built for people who buy fragrance online</h2>
-      <p class="sub">Discounter prices change daily and the same name can mean a 100 ml bottle, a tester or a 2 ml decant. Scent Price Finder sorts that out before it shows you a price.</p>
+      <h2 data-i18n="featH2">Built for people who buy fragrance online</h2>
+      <p class="sub" data-i18n="featSub">Discounter prices change daily and the same name can mean a 100 ml bottle, a tester or a 2 ml decant. Scent Price Finder sorts that out before it shows you a price.</p>
       <div class="grid">
-        <div class="card"><span class="k">Compare</span><h3>One search, many stores</h3><p>Checks discounters in the US, UK, Canada and Europe in parallel and puts every price on one screen.</p></div>
-        <div class="card"><span class="k">Accuracy</span><h3>Like for like</h3><p>Boxed, tester, unboxed, decant and gift sets are kept apart, with size, concentration and price per ml.</p></div>
-        <div class="card"><span class="k">Coupons</span><h3>Real checkout prices</h3><p>When a store shows a coupon price anyone can use, that is the price you see. EU prices are marked with or without VAT.</p></div>
-        <div class="card"><span class="k">Watch</span><h3>Favorites and price history</h3><p>Save a fragrance with its size and type and see how its lowest price moves over time.</p></div>
-        <div class="card"><span class="k">Alerts</span><h3>Restock alerts</h3><p>Tap the bell on a sold-out item and get a notification the moment it is back in stock, even with the app closed.</p></div>
-        <div class="card"><span class="k">Notes</span><h3>Bottle photo and notes</h3><p>The lowest price card shows the bottle and its notes, with one-tap links to Fragrantica and Parfumo.</p></div>
+        <div class="card"><span class="k" data-i18n="f1k">Compare</span><h3 data-i18n="f1h">One search, many stores</h3><p data-i18n="f1p">Checks discounters in the US, UK, Canada and Europe in parallel and puts every price on one screen.</p></div>
+        <div class="card"><span class="k" data-i18n="f2k">Accuracy</span><h3 data-i18n="f2h">Like for like</h3><p data-i18n="f2p">Boxed, tester, unboxed, decant and gift sets are kept apart, with size, concentration and price per ml.</p></div>
+        <div class="card"><span class="k" data-i18n="f3k">Coupons</span><h3 data-i18n="f3h">Real checkout prices</h3><p data-i18n="f3p">When a store shows a coupon price anyone can use, that is the price you see. EU prices are marked with or without VAT.</p></div>
+        <div class="card"><span class="k" data-i18n="f4k">Watch</span><h3 data-i18n="f4h">Favorites and price history</h3><p data-i18n="f4p">Save a fragrance with its size and type and see how its lowest price moves over time.</p></div>
+        <div class="card"><span class="k" data-i18n="f5k">Alerts</span><h3 data-i18n="f5h">Restock alerts</h3><p data-i18n="f5p">Tap the bell on a sold-out item and get a notification the moment it is back in stock, even with the app closed.</p></div>
+        <div class="card"><span class="k" data-i18n="f6k">Notes</span><h3 data-i18n="f6h">Bottle photo and notes</h3><p data-i18n="f6p">The lowest price card shows the bottle and its notes, with one-tap links to Fragrantica and Parfumo.</p></div>
       </div>
     </div>
   </section>
 
   <section class="block" id="how">
     <div class="wrap">
-      <h2>How it works</h2>
-      <p class="sub">The app reads public product pages the same way your browser would, on your device.</p>
+      <h2 data-i18n="howH2">How it works</h2>
+      <p class="sub" data-i18n="howSub">The app reads public product pages the same way your browser would, on your device.</p>
       <ol class="steps">
-        <li><b>Search a house and fragrance</b><span>Suggestions appear as you type, in English or Korean.</span></li>
-        <li><b>Pick your filters</b><span>Size, concentration, boxed or tester, and your currency.</span></li>
-        <li><b>Buy at the store</b><span>Tap a result to open that store’s page and check out there with your own account.</span></li>
+        <li><b data-i18n="s1b">Search a house and fragrance</b><span data-i18n="s1s">Suggestions appear as you type, in English or Korean.</span></li>
+        <li><b data-i18n="s2b">Pick your filters</b><span data-i18n="s2s">Size, concentration, boxed or tester, and your currency.</span></li>
+        <li><b data-i18n="s3b">Buy at the store</b><span data-i18n="s3s">Tap a result to open that store’s page and check out there with your own account.</span></li>
       </ol>
     </div>
   </section>
 
   <section class="block" id="disclosure">
     <div class="wrap">
-      <h2>Good to know</h2>
+      <h2 data-i18n="discH2">Good to know</h2>
       <div class="two">
         <div class="card note">
-          <span class="k">Independent</span>
-          <p>Scent Price Finder does not sell anything. Purchases happen on each store’s own website.</p>
-          <p>Prices are item prices. Shipping, duties and taxes are not included.</p>
-          <p>Search history, favorites and settings stay on your device.</p>
+          <span class="k" data-i18n="d1k">Independent</span>
+          <p data-i18n="d1p1">Scent Price Finder does not sell anything. Purchases happen on each store’s own website.</p>
+          <p data-i18n="d1p2">Prices are item prices. Shipping, duties and taxes are not included.</p>
+          <p data-i18n="d1p3">Search history, favorites and settings stay on your device.</p>
         </div>
         <div class="card note">
-          <span class="k">Affiliate disclosure</span>
-          <p>Some store links in the app or on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you.</p>
-          <p>Affiliate relationships never change the order of results. Results are always sorted by price.</p>
+          <span class="k" data-i18n="d2k">Affiliate disclosure</span>
+          <p data-i18n="d2p1">Some store links in the app or on this site may be affiliate links. If you buy through one, we may earn a small commission at no extra cost to you.</p>
+          <p data-i18n="d2p2">Affiliate relationships never change the order of results. Results are always sorted by price.</p>
         </div>
       </div>
     </div>
@@ -246,15 +283,98 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Scent Price Finder · Made by Taekyung Kim</span>
+    <span data-i18n="copy">© 2026 Scent Price Finder · Made by Taekyung Kim</span>
     <div class="links">
-      <a href="https://scentfinder-alerts.scentfinder.workers.dev/privacy">Privacy Policy</a>
-      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support">Support</a>
-      <a href="mailto:rlaxorud0331@gmail.com">Contact</a>
-      <a href="https://apps.apple.com/app/id6831999704">App Store</a>
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/privacy" data-i18n="privacy">Privacy Policy</a>
+      <a href="https://scentfinder-alerts.scentfinder.workers.dev/support" data-i18n="support">Support</a>
+      <a href="mailto:rlaxorud0331@gmail.com" data-i18n="contact">Contact</a>
+      <a class="app-store" href="https://apps.apple.com/app/id6831999704">App Store</a>
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var KO = {
+    title: '향수 최저가 — 해외 향수 직구 최저가를 가장 먼저',
+    description: '향수 최저가는 미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색해 가장 싼 곳부터 보여주는 해외 향수 직구 가격비교 앱입니다. 아이폰·아이패드·맥 무료.',
+    name: '향수 최저가',
+    navFeatures: '주요 기능', navHow: '사용 방법', navDisclosure: '안내', support: '고객지원',
+    altIcon: '향수 최저가 앱 아이콘',
+    h1: '향수 최저가,<br>가장 먼저.',
+    lead: '미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색하고, 정품 박스·테스터·소분을 따로 구분해 같은 향수를 가장 싸게 파는 곳을 보여드립니다.',
+    asSmall: '다운로드하기', gpSmall: '출시 예정',
+    platforms: '무료 · 아이폰·아이패드·맥 · 안드로이드 테스트 중 · 한국어·영어 지원',
+    ariaScreens: '앱 화면',
+    altSearch: '향수의 최저가 카드가 보이는 검색 화면', capSearch: '조건에 맞는 최저가',
+    altResults: '같은 향수의 쇼핑몰별 가격을 비교하는 결과 목록', capResults: '모든 쇼핑몰을 한 화면에',
+    altFavorites: '가격 추이 그래프가 있는 즐겨찾기 화면', capFavorites: '즐겨찾기 가격 추이',
+    altAlerts: '재입고 알림 설정 화면', capAlerts: '재입고 알림',
+    featH2: '향수를 직구하는 사람을 위해 만들었습니다',
+    featSub: '할인몰 가격은 매일 바뀌고, 같은 이름이라도 100ml 본품일 수도, 테스터나 2ml 소분일 수도 있습니다. 향수 최저가는 이런 차이를 먼저 정리한 뒤에 가격을 보여드립니다.',
+    f1k: '가격비교', f1h: '한 번 검색으로 여러 쇼핑몰', f1p: '미국·영국·캐나다·유럽의 할인몰을 동시에 확인해 모든 가격을 한 화면에 모아 보여드립니다.',
+    f2k: '정확도', f2h: '같은 조건끼리 비교', f2p: '정품 박스, 테스터, 언박스, 소분, 세트를 따로 나누고 용량·부향률·ml당 가격까지 함께 표시합니다.',
+    f3k: '쿠폰', f3h: '실제 결제 가격', f3p: '누구나 쓸 수 있는 쿠폰 적용가를 쇼핑몰이 표시하면 그 가격으로 보여드립니다. 유럽 가격은 부가세 포함·별도를 표시합니다.',
+    f4k: '즐겨찾기', f4h: '즐겨찾기와 가격 추이', f4p: '향수를 용량·종류와 함께 저장해 두고, 최저가가 어떻게 바뀌는지 그래프로 확인하세요.',
+    f5k: '알림', f5h: '재입고 알림', f5p: '품절된 상품의 종 버튼을 누르면 다시 들어오는 순간 알림을 보내드립니다. 앱을 닫아 두어도 받을 수 있습니다.',
+    f6k: '향 노트', f6h: '향수 사진과 노트', f6p: '최저가 카드에 향수 사진과 노트가 함께 나오고, 프래그런티카·파르퓨모로 바로 이동할 수 있습니다.',
+    howH2: '사용 방법',
+    howSub: '앱은 브라우저와 같은 방식으로, 사용자의 기기에서 쇼핑몰의 공개 상품 페이지를 읽어 옵니다.',
+    s1b: '브랜드와 향수 검색', s1s: '입력하는 동안 추천 검색어가 나타납니다. 한글로도, 영어로도 검색할 수 있습니다.',
+    s2b: '조건 선택', s2s: '용량, 부향률, 정품 박스·테스터 여부, 표시 통화를 고르세요.',
+    s3b: '쇼핑몰에서 구매', s3s: '결과를 누르면 해당 쇼핑몰 페이지가 열리고, 본인 계정으로 그곳에서 결제합니다.',
+    discH2: '알아두세요',
+    d1k: '독립 서비스',
+    d1p1: '향수 최저가는 상품을 직접 판매하지 않습니다. 구매는 각 쇼핑몰 웹사이트에서 이루어집니다.',
+    d1p2: '표시 가격은 상품 가격이며, 배송비·관세·세금은 포함되어 있지 않습니다.',
+    d1p3: '검색 기록, 즐겨찾기, 설정은 사용자의 기기에만 저장됩니다.',
+    d2k: '제휴 링크 안내',
+    d2p1: '앱이나 이 사이트의 일부 쇼핑몰 링크는 제휴 링크일 수 있습니다. 제휴 링크로 구매하시면 추가 비용 없이 소정의 수수료를 받을 수 있습니다.',
+    d2p2: '제휴 여부는 결과 순서에 영향을 주지 않습니다. 결과는 항상 가격순으로 정렬됩니다.',
+    copy: '© 2026 향수 최저가 · 만든 사람 김태경',
+    privacy: '개인정보처리방침', contact: '문의'
+  };
+  var APP_STORE = { en: 'https://apps.apple.com/app/id6831999704', ko: 'https://apps.apple.com/kr/app/id6831999704' };
+
+  // Keep the English text from the HTML so switching back needs no reload.
+  var EN = { title: document.title, description: document.querySelector('meta[name="description"]').content };
+  var textEls = document.querySelectorAll('[data-i18n]');
+  var altEls = document.querySelectorAll('[data-i18n-alt]');
+  var ariaEls = document.querySelectorAll('[data-i18n-aria]');
+  textEls.forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
+  altEls.forEach(function (el) { EN[el.dataset.i18nAlt] = el.alt; });
+  ariaEls.forEach(function (el) { EN[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+
+  function apply(lang) {
+    var d = lang === 'ko' ? KO : EN;
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    document.querySelector('meta[name="description"]').content = d.description;
+    textEls.forEach(function (el) { var v = d[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+    altEls.forEach(function (el) { var v = d[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
+    ariaEls.forEach(function (el) { var v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
+    document.querySelectorAll('a.app-store').forEach(function (a) { a.href = APP_STORE[lang]; });
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.dataset.lang;
+      apply(lang);
+      try { localStorage.setItem('sf-lang', lang); } catch (e) {}
+      try {
+        var url = new URL(location.href);
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    });
+  });
+
+  apply(document.documentElement.lang === 'ko' ? 'ko' : 'en');
+})();
+</script>
 
 </body>
 </html>
