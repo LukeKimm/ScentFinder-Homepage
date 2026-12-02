@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scent Price Finder — the lowest perfume price, first</title>
-<meta name="description" content="Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once and shows the lowest price first. Free for iPhone, iPad and Mac.">
+<meta name="description" content="Search fragrance discounters in the US, UK, Canada and Europe at once and see the lowest price first, in your currency. Free for iPhone, iPad and Mac.">
 <meta name="theme-color" content="#14111b">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -13,9 +13,12 @@
 <link rel="alternate" hreflang="x-default" href="https://lukekimm.github.io/ScentFinder-Homepage/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scent Price Finder">
-<meta property="og:description" content="Search fragrance discounters in the US, UK, Canada and Europe at once and see the lowest price first.">
+<meta property="og:description" content="Search fragrance discounters in the US, UK, Canada and Europe at once and see the lowest price first, in your currency.">
 <meta property="og:image" content="https://lukekimm.github.io/ScentFinder-Homepage/img/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scent Price Finder","alternateName":"향수 최저가","applicationCategory":"ShoppingApplication","operatingSystem":"iOS, iPadOS, macOS","inLanguage":["en","ko"],"url":"https://apps.apple.com/app/id6831999704","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <script>
   // Pick the language before first paint so the page doesn't flash the wrong one.
   (function () {
@@ -113,7 +116,7 @@
   /* Screens */
   .screens { padding: 48px 0 24px; }
   .strip {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }
   .strip figure { margin: 0; }
   .strip img {
@@ -133,9 +136,18 @@
   section.block .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .card.wide { grid-column: 1 / -1; }
-  .card.wide p { max-width: 760px; }
   html:lang(ko) .only-en, html:lang(en) .only-ko { display: none; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 22px auto 0; padding: 0; }
+  .chips span { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+  .korea { display: grid; grid-template-columns: 1fr 250px; gap: 48px; align-items: center; }
+  .korea .k.tag { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .korea h2 { margin-top: 8px; }
+  .korea .sub { margin-bottom: 16px; }
+  .korea .body { color: var(--muted); margin: 0 0 12px; max-width: 600px; }
+  .korea .body.note2 { color: var(--text); font-size: 14px; }
+  .korea figure { margin: 0; }
+  .korea img { width: 100%; height: auto; display: block; border-radius: 26px; border: 1px solid var(--line); background: var(--bg-2); }
+  .korea figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
   .card h3 { font-size: 16px; margin: 0 0 6px; font-weight: 600; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .card .k { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; display: block; }
@@ -156,9 +168,11 @@
   footer a { color: var(--muted); }
 
   @media (max-width: 860px) {
-    .strip { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+    .strip { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
     .strip figure { scroll-snap-align: center; }
     .grid, ol.steps, .two { grid-template-columns: 1fr; }
+    .korea { grid-template-columns: 1fr; gap: 28px; }
+    .korea figure { max-width: 240px; margin: 0 auto; }
     header.top nav { display: none; }
     .lang-switch { margin-left: auto; }
     footer .links { margin-left: 0; }
@@ -194,7 +208,8 @@
       <img class="icon" src="img/icon-512.png" alt="Scent Price Finder app icon" data-i18n-alt="altIcon" width="96" height="96">
       <h1 data-i18n="h1">The lowest perfume price, first.</h1>
       <hr class="rule">
-      <p class="lead" data-i18n="lead">Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once, keeps boxed bottles, testers and decants apart, and shows you where the same bottle costs the least.</p>
+      <p class="lead" data-i18n="lead">Scent Price Finder searches fragrance discounters in the US, UK, Canada and Europe at once, keeps boxed bottles, testers and decants apart, and shows where the same bottle costs the least — in your currency.</p>
+      <p class="chips"><span data-i18n="chipStores">Stores in the US · UK · Canada · Europe</span><span data-i18n="chipCur">Prices in USD · EUR · GBP · CAD · KRW</span></p>
     </div>
   </section>
 
@@ -226,11 +241,6 @@
           <figcaption data-i18n="capResults">Every store on one screen</figcaption>
         </figure>
         <figure>
-          <picture class="only-en"><source srcset="img/landed-en.webp" type="image/webp"><img src="img/landed-en.jpg" alt="Results showing an estimated landed cost in Korean won with the forwarder fee" width="660" height="1434" loading="lazy"></picture>
-          <picture class="only-ko"><source srcset="img/landed-ko.webp" type="image/webp"><img src="img/landed-ko.jpg" alt="배대지 요금을 더한 한국 도착 예상 금액이 보이는 결과 화면" width="660" height="1434" loading="lazy"></picture>
-          <figcaption data-i18n="capLanded">Estimated landed cost</figcaption>
-        </figure>
-        <figure>
           <picture><source srcset="img/favorites.webp" type="image/webp"><img src="img/favorites.jpg" alt="Favorites screen with price history charts" data-i18n-alt="altFavorites" width="660" height="1434" loading="lazy"></picture>
           <figcaption data-i18n="capFavorites">Price charts for favorites</figcaption>
         </figure>
@@ -247,11 +257,10 @@
       <h2 data-i18n="featH2">Built for people who buy fragrance online</h2>
       <p class="sub" data-i18n="featSub">Discounter prices change daily and the same name can mean a 100 ml bottle, a tester or a 2 ml decant. Scent Price Finder sorts that out before it shows you a price.</p>
       <div class="grid">
-        <div class="card wide"><span class="k" data-i18n="f0k">Landed cost</span><h3 data-i18n="f0h">Compare the price that reaches you</h3><p data-i18n="f0p">Turn it on in Settings to compare stores by an estimated total in Korean won: the item price plus your forwarder’s fee, US shipping and sales tax, with estimated customs duty and VAT. Costs the app can’t know are marked as not included, and duties and taxes are estimates that may differ from what you are charged.</p></div>
-        <div class="card"><span class="k" data-i18n="f1k">Compare</span><h3 data-i18n="f1h">One search, many stores</h3><p data-i18n="f1p">Checks discounters in the US, UK, Canada and Europe in parallel and puts every price on one screen.</p></div>
-        <div class="card"><span class="k" data-i18n="f2k">Accuracy</span><h3 data-i18n="f2h">Like for like</h3><p data-i18n="f2p">Boxed, tester, unboxed, decant and gift sets are kept apart, with size, concentration and price per ml.</p></div>
-        <div class="card"><span class="k" data-i18n="f3k">Coupons</span><h3 data-i18n="f3h">Real checkout prices</h3><p data-i18n="f3p">When a store shows a coupon price anyone can use, that is the price you see. EU prices are marked with or without VAT.</p></div>
-        <div class="card"><span class="k" data-i18n="f4k">Watch</span><h3 data-i18n="f4h">Favorites and price history</h3><p data-i18n="f4p">Save a fragrance with its size and type and see how its lowest price moves over time.</p></div>
+        <div class="card"><span class="k" data-i18n="f1k">Compare</span><h3 data-i18n="f1h">One search, many stores</h3><p data-i18n="f1p">Checks discounters in the US, UK, Canada and Europe in parallel and puts every price on one screen, in USD, EUR, GBP, CAD or KRW.</p></div>
+        <div class="card"><span class="k" data-i18n="f2k">Accuracy</span><h3 data-i18n="f2h">Like for like</h3><p data-i18n="f2p">Boxed, tester, unboxed, decant and gift sets are kept apart, with size, concentration and price per ml. EU prices are marked with or without VAT.</p></div>
+        <div class="card"><span class="k" data-i18n="f3k">Coupons</span><h3 data-i18n="f3h">Real checkout prices</h3><p data-i18n="f3p">When a store shows a coupon price anyone can use, that is the price you see.</p></div>
+        <div class="card"><span class="k" data-i18n="f4k">Watch</span><h3 data-i18n="f4h">Favorites and price history</h3><p data-i18n="f4p">Save a fragrance with its size and type and see how its lowest price moves over time. Favorites can sync across your linked devices.</p></div>
         <div class="card"><span class="k" data-i18n="f5k">Alerts</span><h3 data-i18n="f5h">Restock alerts</h3><p data-i18n="f5p">Tap the bell on a sold-out item and get a notification within minutes of it coming back in stock, even with the app closed. Stores that block automated checks may be slower or not supported.</p></div>
         <div class="card"><span class="k" data-i18n="f6k">Notes</span><h3 data-i18n="f6h">Bottle photo and notes</h3><p data-i18n="f6p">The lowest price card shows the bottle and its notes, with one-tap links to Fragrantica and Parfumo.</p></div>
       </div>
@@ -270,6 +279,24 @@
     </div>
   </section>
 
+  <section class="block" id="korea">
+    <div class="wrap korea">
+      <div>
+        <span class="k tag" data-i18n="korK">Optional · Korea</span>
+        <h2 data-i18n="korH2">Shipping to Korea?</h2>
+        <p class="sub" data-i18n="korSub">An optional landed-cost view turns store prices into an estimated cost delivered to Korea.</p>
+        <p class="body" data-i18n="korP1">Turn on “Show landed cost” in Settings and pick your forwarder. Prices from US, UK and EU stores are then shown and sorted as an estimate in Korean won: the item price plus the forwarder’s fee, local shipping and sales tax, and an estimate of Korean customs duty and VAT.</p>
+        <p class="body" data-i18n="korP2">Costs the app can’t know are marked as not included. Duties, taxes and exchange rates are estimates and may differ from what you are charged.</p>
+        <p class="body note2" data-i18n="korNote">Landed-cost tools currently cover forwarders shipping to Korea.</p>
+      </div>
+      <figure>
+        <picture class="only-en"><source srcset="img/landed-en.webp" type="image/webp"><img src="img/landed-en.jpg" alt="Results showing an estimated landed cost in Korean won with the forwarder fee" width="660" height="1434" loading="lazy"></picture>
+        <picture class="only-ko"><source srcset="img/landed-ko.webp" type="image/webp"><img src="img/landed-ko.jpg" alt="배대지 요금을 더한 한국 도착 예상 금액이 보이는 결과 화면" width="660" height="1434" loading="lazy"></picture>
+        <figcaption data-i18n="capLanded">Estimated landed cost</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="block" id="disclosure">
     <div class="wrap">
       <h2 data-i18n="discH2">Good to know</h2>
@@ -277,8 +304,8 @@
         <div class="card note">
           <span class="k" data-i18n="d1k">Independent</span>
           <p data-i18n="d1p1">Scent Price Finder does not sell anything. Purchases happen on each store’s own website.</p>
-          <p data-i18n="d1p2">Prices are item prices by default. If you turn on landed cost in Settings, the app adds your forwarder’s fee, US shipping and sales tax and shows an estimate in Korean won. Customs duty and VAT are estimates and may differ from what you are charged.</p>
-          <p data-i18n="d1p3">Search history, favorites and settings stay on your device.</p>
+          <p data-i18n="d1p2">Prices are item prices. Shipping, duties and taxes are not included, and the countries a store ships to vary, so check the store before you buy. The optional Korea landed-cost view shows estimates that may differ from what you are charged.</p>
+          <p data-i18n="d1p3">Search history and settings stay on your device. If you use restock alerts, favorites are also stored on our alert server to keep your devices in sync.</p>
         </div>
         <div class="card note">
           <span class="k" data-i18n="d2k">Affiliate disclosure</span>
@@ -306,28 +333,27 @@
 (function () {
   var KO = {
     title: '향수 최저가 — 해외 향수 직구 최저가를 가장 먼저',
-    description: '향수 최저가는 미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색해 가장 싼 곳부터 보여주는 해외 향수 직구 가격비교 앱입니다. 아이폰·아이패드·맥 무료.',
+    description: '미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색해 가장 싼 곳부터 원하는 통화로 보여주는 향수 가격비교 앱. 아이폰·아이패드·맥 무료.',
     name: '향수 최저가',
     navFeatures: '주요 기능', navHow: '사용 방법', navDisclosure: '안내', support: '고객지원',
     altIcon: '향수 최저가 앱 아이콘',
     h1: '향수 최저가,<br>가장 먼저.',
-    lead: '미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색하고, 정품 박스·테스터·소분을 따로 구분해 같은 향수를 가장 싸게 파는 곳을 보여드립니다.',
+    lead: '미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색하고, 정품 박스·테스터·소분을 따로 구분해 같은 향수를 가장 싸게 파는 곳을 원하는 통화로 보여드립니다.',
+    chipStores: '미국 · 영국 · 캐나다 · 유럽 쇼핑몰', chipCur: 'USD · EUR · GBP · CAD · 원화로 표시',
     asSmall: '다운로드하기', gpSmall: '출시 예정',
     platforms: '무료 · 아이폰·아이패드·맥 · 안드로이드 테스트 중 · 한국어·영어 지원',
     ariaScreens: '앱 화면',
     altSearch: '향수의 최저가 카드가 보이는 검색 화면', capSearch: '조건에 맞는 최저가',
-    capLanded: '한국 도착 예상 금액',
     altResults: '같은 향수의 쇼핑몰별 가격을 비교하는 결과 목록', capResults: '모든 쇼핑몰을 한 화면에',
     altFavorites: '가격 추이 그래프가 있는 즐겨찾기 화면', capFavorites: '즐겨찾기 가격 추이',
     altAlerts: '재입고 알림 설정 화면', capAlerts: '재입고 알림',
+    capLanded: '한국 도착 예상 금액',
     featH2: '향수를 직구하는 사람을 위해 만들었습니다',
     featSub: '할인몰 가격은 매일 바뀌고, 같은 이름이라도 100ml 본품일 수도, 테스터나 2ml 소분일 수도 있습니다. 향수 최저가는 이런 차이를 먼저 정리한 뒤에 가격을 보여드립니다.',
-    f0k: '도착가', f0h: '내 손에 오는 가격으로 비교',
-    f0p: '설정에서 켜면 상품 가격에 배대지 요금·미국 배송비·판매세를 더하고 관부가세 예상액까지 반영한 한국 도착 예상 금액(원화)으로 쇼핑몰을 비교해요. 앱이 알 수 없는 비용은 "미포함"으로 따로 표시하고, 관부가세 등은 예상액이라 실제 부과액과 다를 수 있어요.',
-    f1k: '가격비교', f1h: '한 번 검색으로 여러 쇼핑몰', f1p: '미국·영국·캐나다·유럽의 할인몰을 동시에 확인해 모든 가격을 한 화면에 모아 보여드립니다.',
-    f2k: '정확도', f2h: '같은 조건끼리 비교', f2p: '정품 박스, 테스터, 언박스, 소분, 세트를 따로 나누고 용량·부향률·ml당 가격까지 함께 표시합니다.',
-    f3k: '쿠폰', f3h: '실제 결제 가격', f3p: '누구나 쓸 수 있는 쿠폰 적용가를 쇼핑몰이 표시하면 그 가격으로 보여드립니다. 유럽 가격은 부가세 포함·별도를 표시합니다.',
-    f4k: '즐겨찾기', f4h: '즐겨찾기와 가격 추이', f4p: '향수를 용량·종류와 함께 저장해 두고, 최저가가 어떻게 바뀌는지 그래프로 확인하세요.',
+    f1k: '가격비교', f1h: '한 번 검색으로 여러 쇼핑몰', f1p: '미국·영국·캐나다·유럽의 할인몰을 동시에 확인해 모든 가격을 한 화면에, USD·EUR·GBP·CAD·원화 중 원하는 통화로 보여드립니다.',
+    f2k: '정확도', f2h: '같은 조건끼리 비교', f2p: '정품 박스, 테스터, 언박스, 소분, 세트를 따로 나누고 용량·부향률·ml당 가격까지 함께 표시합니다. 유럽 가격은 부가세 포함·별도를 표시합니다.',
+    f3k: '쿠폰', f3h: '실제 결제 가격', f3p: '누구나 쓸 수 있는 쿠폰 적용가를 쇼핑몰이 표시하면 그 가격으로 보여드립니다.',
+    f4k: '즐겨찾기', f4h: '즐겨찾기와 가격 추이', f4p: '향수를 용량·종류와 함께 저장해 두고, 최저가가 어떻게 바뀌는지 그래프로 확인하세요. 즐겨찾기는 연결한 기기끼리 맞출 수 있어요.',
     f5k: '알림', f5h: '재입고 알림', f5p: '품절된 상품의 종 버튼을 누르면 다시 들어온 뒤 몇 분 안에 알림을 보내드려요. 앱을 닫아 두어도 받을 수 있고, 자동 확인을 막는 일부 쇼핑몰은 확인이 늦거나 안 될 수 있어요.',
     f6k: '향 노트', f6h: '향수 사진과 노트', f6p: '최저가 카드에 향수 사진과 노트가 함께 나오고, 프래그런티카·파르퓨모로 바로 이동할 수 있습니다.',
     howH2: '사용 방법',
@@ -335,11 +361,16 @@
     s1b: '브랜드와 향수 검색', s1s: '입력하는 동안 추천 검색어가 나타납니다. 한글로도, 영어로도 검색할 수 있습니다.',
     s2b: '조건 선택', s2s: '용량, 부향률, 정품 박스·테스터 여부, 표시 통화를 고르세요.',
     s3b: '쇼핑몰에서 구매', s3s: '결과를 누르면 해당 쇼핑몰 페이지가 열리고, 본인 계정으로 그곳에서 결제합니다.',
+    korK: '선택 기능 · 한국', korH2: '한국으로 직구하시나요?',
+    korSub: '설정에서 켜는 도착가 보기가 쇼핑몰 가격을 한국 도착 예상 금액으로 바꿔 줘요.',
+    korP1: '설정에서 "도착가로 보기"를 켜고 배대지를 고르면, 미국·영국·유럽 쇼핑몰 가격이 상품 가격에 배대지 요금·현지 배송비·판매세를 더하고 한국 관부가세 예상액까지 반영한 원화 예상 금액으로 표시되고 정렬돼요.',
+    korP2: '앱이 알 수 없는 비용은 "미포함"으로 따로 표시해요. 관부가세·환율은 예상액이라 실제 청구액과 다를 수 있어요.',
+    korNote: '도착가 기능은 지금은 한국으로 보내는 배대지만 지원해요.',
     discH2: '알아두세요',
     d1k: '독립 서비스',
     d1p1: '향수 최저가는 상품을 직접 판매하지 않습니다. 구매는 각 쇼핑몰 웹사이트에서 이루어집니다.',
-    d1p2: '기본 표시는 상품 가격이에요. 설정에서 "도착가로 보기"를 켜면 배대지 요금·미국 배송비·판매세를 더한 한국 도착 예상 금액(원화)을 보여드려요. 관부가세는 예상액이며 실제 부과액과 다를 수 있어요.',
-    d1p3: '검색 기록, 즐겨찾기, 설정은 사용자의 기기에만 저장됩니다.',
+    d1p2: '표시 가격은 상품 가격이며 배송비·관세·세금은 포함되어 있지 않고, 쇼핑몰마다 배송 가능한 나라가 달라요. 구매 전에 쇼핑몰에서 확인하세요. 선택 기능인 한국 도착가는 예상액이라 실제 청구액과 다를 수 있어요.',
+    d1p3: '검색 기록과 설정은 기기 안에만 저장돼요. 재입고 알림을 쓰면 기기끼리 맞추려고 즐겨찾기도 알림 서버에 저장돼요.',
     d2k: '제휴 링크 안내',
     d2p1: '앱이나 이 사이트의 일부 쇼핑몰 링크는 제휴 링크일 수 있습니다. 제휴 링크로 구매하시면 추가 비용 없이 소정의 수수료를 받을 수 있습니다.',
     d2p2: '제휴 여부는 결과 순서에 영향을 주지 않습니다. 결과는 항상 가격순으로 정렬됩니다.',
