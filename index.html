@@ -326,7 +326,7 @@
       <a href="mailto:rlaxorud0331@gmail.com" data-i18n="contact">Contact</a>
       <a class="app-store" href="https://apps.apple.com/app/id6831999704">App Store</a>
     </div>
-    <div style="flex-basis:100%;">
+    <div class="ko-only" style="flex-basis:100%;display:none;">
       <a href="https://www.mangomarket.ai.kr/service/scentfinder?ref=scentfinder" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/badge.svg?v=46" alt="Recommended by Black Mango" width="200" height="52" style="display:inline-block;border:0"></a>
     </div>
   </div>
@@ -400,6 +400,7 @@
     altEls.forEach(function (el) { var v = d[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
     ariaEls.forEach(function (el) { var v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
     document.querySelectorAll('a.app-store').forEach(function (a) { a.href = APP_STORE[lang]; });
+    document.querySelectorAll('.ko-only').forEach(function (el) { el.style.display = lang === 'ko' ? '' : 'none'; });
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
     });
