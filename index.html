@@ -10,6 +10,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=en">
 <link rel="alternate" hreflang="ko" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=ko">
+<link rel="alternate" hreflang="de" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://lukekimm.github.io/ScentFinder-Homepage/?lang=fr">
 <link rel="alternate" hreflang="x-default" href="https://lukekimm.github.io/ScentFinder-Homepage/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scent Price Finder">
@@ -17,7 +19,7 @@
 <meta property="og:image" content="https://lukekimm.github.io/ScentFinder-Homepage/img/icon-512.png">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scent Price Finder","alternateName":"향수 최저가","applicationCategory":"ShoppingApplication","operatingSystem":"iOS, iPadOS, macOS","inLanguage":["en","ko"],"url":"https://apps.apple.com/app/id6831999704","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scent Price Finder","alternateName":"향수 최저가","applicationCategory":"ShoppingApplication","operatingSystem":"iOS, iPadOS, macOS","inLanguage":["en","ko","de","fr"],"url":"https://apps.apple.com/app/id6831999704","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script>
   // Pick the language before first paint so the page doesn't flash the wrong one.
@@ -27,9 +29,10 @@
       var q = new URLSearchParams(location.search).get('lang');
       var saved = null;
       try { saved = localStorage.getItem('sf-lang'); } catch (e) {}
-      if (q === 'ko' || q === 'en') lang = q;
-      else if (saved === 'ko' || saved === 'en') lang = saved;
-      else if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) lang = 'ko';
+      var ok = ['en', 'ko', 'de', 'fr'], nav = (navigator.language || '').toLowerCase().slice(0, 2);
+      if (ok.indexOf(q) >= 0) lang = q;
+      else if (ok.indexOf(saved) >= 0) lang = saved;
+      else if (ok.indexOf(nav) >= 0) lang = nav;
     } catch (e) {}
     document.documentElement.lang = lang;
   })();
@@ -138,7 +141,7 @@
   section.block .sub { color: var(--muted); font-size: 15.5px; margin: 0 0 40px; max-width: 600px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  html:lang(ko) .only-en, html:lang(en) .only-ko { display: none; }
+  html:lang(ko) .only-en, html:not(:lang(ko)) .only-ko { display: none; }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 22px auto 0; padding: 0; }
   .card { padding: 30px; }
   .chips { gap: 12px; margin-top: 32px; }
@@ -204,6 +207,8 @@
     <div class="lang-switch" role="group" aria-label="Language / 언어">
       <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
     </div>
   </div>
 </header>
@@ -231,7 +236,7 @@
           <span><small data-i18n="gpSmall">Coming soon to</small><strong>Google Play</strong></span>
         </span>
       </div>
-      <p class="platforms" data-i18n="platforms">Free · iPhone, iPad and Mac · Android in testing · English and Korean</p>
+      <p class="platforms" data-i18n="platforms">Free · iPhone, iPad and Mac · Android in testing · English, Korean, German and French</p>
     </div>
   </section>
 
@@ -350,7 +355,7 @@
     lead: '미국·영국·캐나다·유럽의 향수 할인몰을 한 번에 검색하고, 정품 박스·테스터·소분을 따로 구분해 같은 향수를 가장 싸게 파는 곳을 원하는 통화로 보여드립니다.',
     chipStores: '미국 · 영국 · 캐나다 · 유럽 쇼핑몰', chipCur: 'USD · EUR · GBP · CAD · 원화로 표시',
     asSmall: '다운로드하기', gpSmall: '출시 예정',
-    platforms: '무료 · 아이폰·아이패드·맥 · 안드로이드 테스트 중 · 한국어·영어 지원',
+    platforms: '무료 · 아이폰·아이패드·맥 · 안드로이드 테스트 중 · 한국어·영어·독일어·프랑스어 지원',
     ariaScreens: '앱 화면',
     altSearch: '향수의 최저가 카드가 보이는 검색 화면', capSearch: '조건에 맞는 최저가',
     altResults: '같은 향수의 쇼핑몰별 가격을 비교하는 결과 목록', capResults: '모든 쇼핑몰을 한 화면에',
@@ -386,7 +391,99 @@
     copy: '© 2026 향수 최저가 · 만든 사람 김태경',
     privacy: '개인정보처리방침', contact: '문의'
   };
-  var APP_STORE = { en: 'https://apps.apple.com/app/id6831999704', ko: 'https://apps.apple.com/kr/app/id6831999704' };
+  var DE = {
+    title: 'Scent Price Finder — der günstigste Parfumpreis zuerst',
+    description: 'Durchsuche Parfum-Discounter in den USA, UK, Kanada und Europa auf einmal und sieh den günstigsten Preis zuerst, in deiner Währung. Kostenlos für iPhone, iPad und Mac.',
+    name: 'Scent Price Finder',
+    navFeatures: 'Funktionen', navHow: 'So funktioniert’s', navDisclosure: 'Hinweise', support: 'Support',
+    altIcon: 'App-Symbol von Scent Price Finder',
+    h1: 'Der günstigste Parfumpreis,<br>zuerst.',
+    lead: 'Scent Price Finder durchsucht Parfum-Discounter in den USA, UK, Kanada und Europa auf einmal, trennt Flakons mit Karton, Tester und Abfüllungen und zeigt, wo dieselbe Flasche am wenigsten kostet – in deiner Währung.',
+    chipStores: 'Shops in USA · UK · Kanada · Europa', chipCur: 'Preise in USD · EUR · GBP · CAD · KRW',
+    asSmall: 'Laden im', gpSmall: 'Bald bei',
+    platforms: 'Kostenlos · iPhone, iPad und Mac · Android im Test · Deutsch, Englisch, Französisch und Koreanisch',
+    ariaScreens: 'Screenshots',
+    altSearch: 'Suchbildschirm mit der Karte des günstigsten Preises für einen Duft', capSearch: 'Günstigster Preis für deine Filter',
+    altResults: 'Ergebnisliste mit Preisen desselben Dufts in verschiedenen Shops', capResults: 'Alle Shops auf einem Bildschirm',
+    altFavorites: 'Favoriten mit Preisverlauf als Diagramm', capFavorites: 'Preisdiagramme für Favoriten',
+    altAlerts: 'Einstellungen für Wieder-verfügbar-Alarme', capAlerts: 'Wieder-verfügbar-Alarme',
+    capLanded: 'Geschätzter Endpreis',
+    featH2: 'Gemacht für alle, die Parfum online kaufen',
+    featSub: 'Discounter-Preise ändern sich täglich, und derselbe Name kann einen 100-ml-Flakon, einen Tester oder eine 2-ml-Abfüllung meinen. Scent Price Finder klärt das, bevor er dir einen Preis zeigt.',
+    f1k: 'Vergleichen', f1h: 'Eine Suche, viele Shops', f1p: 'Prüft Discounter in den USA, UK, Kanada und Europa gleichzeitig und zeigt alle Preise auf einem Bildschirm, in USD, EUR, GBP, CAD oder KRW.',
+    f2k: 'Genauigkeit', f2h: 'Gleiches mit Gleichem', f2p: 'Karton, Tester, ohne Karton, Abfüllungen und Geschenksets werden getrennt, mit Größe, Konzentration und Preis pro ml. EU-Preise sind mit oder ohne MwSt. gekennzeichnet.',
+    f3k: 'Gutscheine', f3h: 'Echte Kassenpreise', f3p: 'Wenn ein Shop einen Gutscheinpreis zeigt, den jeder nutzen kann, siehst du genau diesen Preis.',
+    f4k: 'Beobachten', f4h: 'Favoriten und Preisverlauf', f4p: 'Speichere einen Duft mit Größe und Art und sieh, wie sich sein günstigster Preis entwickelt. Favoriten lassen sich zwischen deinen verbundenen Geräten abgleichen.',
+    f5k: 'Alarme', f5h: 'Wieder-verfügbar-Alarme', f5p: 'Tippe bei einem ausverkauften Artikel auf die Glocke und erhalte wenige Minuten nach seiner Rückkehr eine Mitteilung, auch bei geschlossener App. Shops, die automatische Prüfungen blockieren, sind eventuell langsamer oder nicht unterstützt.',
+    f6k: 'Duftnoten', f6h: 'Flakonfoto und Duftnoten', f6p: 'Die Karte mit dem günstigsten Preis zeigt den Flakon und seine Duftnoten, mit direkten Links zu Fragrantica und Parfumo.',
+    howH2: 'So funktioniert’s',
+    howSub: 'Die App liest öffentliche Produktseiten so, wie es dein Browser tun würde – auf deinem Gerät.',
+    s1b: 'Marke und Duft suchen', s1s: 'Vorschläge erscheinen schon beim Tippen.',
+    s2b: 'Filter wählen', s2s: 'Größe, Konzentration, mit Karton oder Tester und deine Währung.',
+    s3b: 'Im Shop kaufen', s3s: 'Tippe auf ein Ergebnis, um die Seite des Shops zu öffnen, und bezahle dort mit deinem eigenen Konto.',
+    korK: 'Optional · Korea', korH2: 'Versand nach Korea?',
+    korSub: 'Eine optionale Endpreis-Ansicht rechnet Shoppreise in geschätzte Kosten bis Korea um.',
+    korP1: 'Schalte in den Einstellungen „Endpreis anzeigen“ ein und wähle deinen Weiterleiter. Preise von Shops in den USA, UK und der EU werden dann als Schätzung in koreanischen Won gezeigt und sortiert: Artikelpreis plus Gebühr des Weiterleiters, Inlandsversand und Sales Tax sowie geschätzter koreanischer Zoll und MwSt.',
+    korP2: 'Kosten, die die App nicht kennen kann, sind als nicht enthalten markiert. Zoll, Steuern und Wechselkurse sind Schätzungen und können vom tatsächlichen Betrag abweichen.',
+    korNote: 'Die Endpreis-Funktion deckt derzeit Weiterleiter mit Versand nach Korea ab.',
+    discH2: 'Gut zu wissen',
+    d1k: 'Unabhängig',
+    d1p1: 'Scent Price Finder verkauft nichts. Gekauft wird auf der Website des jeweiligen Shops.',
+    d1p2: 'Angezeigt werden Artikelpreise. Versand, Zoll und Steuern sind nicht enthalten, und die Lieferländer unterscheiden sich je nach Shop – prüfe das vor dem Kauf beim Shop. Die optionale Korea-Endpreis-Ansicht zeigt Schätzungen, die vom tatsächlichen Betrag abweichen können.',
+    d1p3: 'Suchverlauf und Einstellungen bleiben auf deinem Gerät. Wenn du Wieder-verfügbar-Alarme nutzt, werden Favoriten auch auf unserem Alarm-Server gespeichert, um deine Geräte abzugleichen.',
+    d2k: 'Hinweis zu Affiliate-Links',
+    d2p1: 'Einige Shop-Links in der App oder auf dieser Website können Affiliate-Links sein. Wenn du darüber kaufst, erhalten wir eventuell eine kleine Provision – ohne Mehrkosten für dich.',
+    d2p2: 'Affiliate-Beziehungen ändern nie die Reihenfolge der Ergebnisse. Sie sind immer nach Preis sortiert.',
+    copy: '© 2026 Scent Price Finder · Entwickelt von Taekyung Kim',
+    privacy: 'Datenschutzerklärung', contact: 'Kontakt'
+  };
+  var FR = {
+    title: 'Scent Price Finder — le prix le plus bas d’un parfum, en premier',
+    description: 'Interrogez en une fois les discounters de parfum des États-Unis, du Royaume-Uni, du Canada et d’Europe, et voyez d’abord le prix le plus bas, dans votre devise. Gratuit sur iPhone, iPad et Mac.',
+    name: 'Scent Price Finder',
+    navFeatures: 'Fonctions', navHow: 'Fonctionnement', navDisclosure: 'À savoir', support: 'Assistance',
+    altIcon: 'Icône de l’app Scent Price Finder',
+    h1: 'Le prix le plus bas,<br>en premier.',
+    lead: 'Scent Price Finder interroge en une fois les discounters de parfum des États-Unis, du Royaume-Uni, du Canada et d’Europe, sépare flacons en boîte, testeurs et décants, et montre où le même flacon coûte le moins cher — dans votre devise.',
+    chipStores: 'Sites aux États-Unis · Royaume-Uni · Canada · Europe', chipCur: 'Prix en USD · EUR · GBP · CAD · KRW',
+    asSmall: 'Télécharger dans l’', gpSmall: 'Bientôt sur',
+    platforms: 'Gratuit · iPhone, iPad et Mac · Android en test · français, anglais, allemand et coréen',
+    ariaScreens: 'Captures d’écran',
+    altSearch: 'Écran de recherche avec la carte du prix le plus bas pour un parfum', capSearch: 'Le prix le plus bas pour vos filtres',
+    altResults: 'Liste de résultats comparant les prix d’un même parfum sur plusieurs sites', capResults: 'Tous les sites sur un seul écran',
+    altFavorites: 'Écran des favoris avec graphiques d’évolution des prix', capFavorites: 'Graphiques de prix des favoris',
+    altAlerts: 'Réglages des alertes de retour en stock', capAlerts: 'Alertes de retour en stock',
+    capLanded: 'Coût rendu estimé',
+    featH2: 'Conçu pour ceux qui achètent leur parfum en ligne',
+    featSub: 'Les prix des discounters changent chaque jour, et un même nom peut désigner un flacon de 100 ml, un testeur ou un décant de 2 ml. Scent Price Finder fait le tri avant de vous montrer un prix.',
+    f1k: 'Comparer', f1h: 'Une recherche, de nombreux sites', f1p: 'Interroge en parallèle les discounters des États-Unis, du Royaume-Uni, du Canada et d’Europe et réunit tous les prix sur un écran, en USD, EUR, GBP, CAD ou KRW.',
+    f2k: 'Précision', f2h: 'À produit égal', f2p: 'Boîte, testeur, sans boîte, décant et coffrets sont séparés, avec contenance, concentration et prix au ml. Les prix européens sont indiqués TVA incluse ou hors TVA.',
+    f3k: 'Coupons', f3h: 'Les vrais prix au paiement', f3p: 'Quand un site affiche un prix avec coupon accessible à tous, c’est ce prix que vous voyez.',
+    f4k: 'Suivre', f4h: 'Favoris et historique des prix', f4p: 'Enregistrez un parfum avec sa contenance et son type et suivez l’évolution de son prix le plus bas. Les favoris peuvent se synchroniser entre vos appareils reliés.',
+    f5k: 'Alertes', f5h: 'Alertes de retour en stock', f5p: 'Touchez la cloche sur un article épuisé et recevez une notification quelques minutes après son retour, même app fermée. Les sites qui bloquent les vérifications automatiques peuvent être plus lents ou non pris en charge.',
+    f6k: 'Notes', f6h: 'Photo du flacon et notes', f6p: 'La carte du prix le plus bas montre le flacon et ses notes, avec des liens directs vers Fragrantica et Parfumo.',
+    howH2: 'Fonctionnement',
+    howSub: 'L’app lit les pages produit publiques comme le ferait votre navigateur, sur votre appareil.',
+    s1b: 'Cherchez une maison et un parfum', s1s: 'Des suggestions apparaissent pendant la saisie.',
+    s2b: 'Choisissez vos filtres', s2s: 'Contenance, concentration, boîte ou testeur, et votre devise.',
+    s3b: 'Achetez sur le site', s3s: 'Touchez un résultat pour ouvrir la page du site et payez-y avec votre propre compte.',
+    korK: 'Option · Corée', korH2: 'Livraison en Corée ?',
+    korSub: 'Une vue facultative du coût rendu convertit les prix des sites en coût estimé livré en Corée.',
+    korP1: 'Activez « Afficher le coût rendu » dans Réglages et choisissez votre transitaire. Les prix des sites américains, britanniques et européens sont alors affichés et triés en estimation en wons coréens : prix de l’article plus frais du transitaire, livraison locale et sales tax, et estimation des droits et de la TVA coréens.',
+    korP2: 'Les coûts que l’app ne peut pas connaître sont marqués comme non inclus. Droits, taxes et taux de change sont des estimations et peuvent différer du montant facturé.',
+    korNote: 'Le coût rendu couvre pour l’instant les transitaires qui livrent en Corée.',
+    discH2: 'Bon à savoir',
+    d1k: 'Indépendant',
+    d1p1: 'Scent Price Finder ne vend rien. Les achats se font sur le site de chaque boutique.',
+    d1p2: 'Les prix affichés sont ceux des articles. Livraison, droits et taxes ne sont pas inclus, et les pays livrés varient selon les sites : vérifiez avant d’acheter. La vue facultative du coût rendu en Corée donne des estimations qui peuvent différer du montant facturé.',
+    d1p3: 'L’historique et les réglages restent sur votre appareil. Si vous utilisez les alertes de retour en stock, les favoris sont aussi stockés sur notre serveur d’alertes pour synchroniser vos appareils.',
+    d2k: 'Liens d’affiliation',
+    d2p1: 'Certains liens vers des sites, dans l’app ou sur ce site, peuvent être des liens d’affiliation. Si vous achetez via l’un d’eux, nous pouvons percevoir une petite commission, sans coût supplémentaire pour vous.',
+    d2p2: 'L’affiliation ne change jamais l’ordre des résultats. Ils sont toujours triés par prix.',
+    copy: '© 2026 Scent Price Finder · Créé par Taekyung Kim',
+    privacy: 'Politique de confidentialité', contact: 'Contact'
+  };
+  var APP_STORE = { en: 'https://apps.apple.com/app/id6831999704', ko: 'https://apps.apple.com/kr/app/id6831999704', de: 'https://apps.apple.com/de/app/id6831999704', fr: 'https://apps.apple.com/fr/app/id6831999704' };
 
   // Keep the English text from the HTML so switching back needs no reload.
   var EN = { title: document.title, description: document.querySelector('meta[name="description"]').content };
@@ -398,7 +495,7 @@
   ariaEls.forEach(function (el) { EN[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
 
   function apply(lang) {
-    var d = lang === 'ko' ? KO : EN;
+    var d = { ko: KO, de: DE, fr: FR }[lang] || EN;
     document.documentElement.lang = lang;
     document.title = d.title;
     document.querySelector('meta[name="description"]').content = d.description;
@@ -425,7 +522,8 @@
     });
   });
 
-  apply(document.documentElement.lang === 'ko' ? 'ko' : 'en');
+  var start = document.documentElement.lang;
+  apply(['ko', 'de', 'fr'].indexOf(start) >= 0 ? start : 'en');
 })();
 </script>
 
