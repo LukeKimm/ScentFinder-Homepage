@@ -29,37 +29,49 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scent Price Finder","alternateName":"향수 최저가","applicationCategory":"ShoppingApplication","operatingSystem":"iOS, iPadOS, macOS, Android","inLanguage":["en","ko","de","fr","ja","es","it","zh-Hant","nl","pl","pt"],"url":"https://lukekimm.github.io/ScentFinder-Homepage/","downloadUrl":["https://apps.apple.com/app/id6831999704","https://play.google.com/store/apps/details?id=com.taekyungkim.scentfinderapp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script>
-  // Pick the language before first paint so the page doesn't flash the wrong one.
+  // Pick the region and the language before first paint so the page doesn't flash the wrong one.
   (function () {
-    var lang = 'en';
-    try {
-      var q = new URLSearchParams(location.search).get('lang');
-      var saved = null;
-      try { saved = localStorage.getItem('sf-lang'); } catch (e) {}
-      var ok = ['en', 'ko', 'de', 'fr', 'ja', 'es', 'it', 'zh', 'nl', 'pl', 'pt'], full = (navigator.language || '').toLowerCase(), nav = full.slice(0, 2);
-      if (nav === 'zh' && !/hant|tw|hk|mo/.test(full)) nav = 'en';   // Traditional Chinese only
-      if (ok.indexOf(q) >= 0) lang = q;
-      else if (ok.indexOf(saved) >= 0) lang = saved;
-      else if (ok.indexOf(nav) >= 0) lang = nav;
-    } catch (e) {}
-    document.documentElement.lang = lang;
     // Region: the visitor's own pick, else the country our server saw this session, else a guess from the time zone.
     // The page then asks the server where the visitor connects from (see the script at the end) and corrects the guess.
-    var reg = '', how = 'guess';
+    var reg = '', how = 'guess', auto = '';
     try {
       var rq = (new URLSearchParams(location.search).get('region') || '').toUpperCase(), rs = '', rg = '';
       try { rs = localStorage.getItem('sf-region') || ''; rg = sessionStorage.getItem('sf-geo') || ''; } catch (e) {}
       if (/^[A-Z]{2}$/.test(rq)) { reg = rq; how = 'pick'; }
       else if (/^[A-Z]{2}$/.test(rs)) { reg = rs; how = 'pick'; }
-      else if (/^[A-Z]{2}$/.test(rg)) { reg = rg; how = 'geo'; }
-      else {
+      if (/^[A-Z]{2}$/.test(rg)) { auto = rg; if (!reg) { reg = rg; how = 'geo'; } }
+      if (!auto) {
         var tz = '';
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
         var TZ = { 'Asia/Seoul': 'KR', 'Asia/Tokyo': 'JP', 'Asia/Taipei': 'TW', 'Europe/Berlin': 'DE', 'Europe/Busingen': 'DE', 'Europe/Paris': 'FR', 'Europe/Rome': 'IT', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/Amsterdam': 'NL', 'Europe/Warsaw': 'PL', 'Europe/Lisbon': 'PT', 'Atlantic/Madeira': 'PT', 'Atlantic/Azores': 'PT', 'Europe/London': 'GB', 'Europe/Belfast': 'GB', 'Europe/Brussels': 'BE', 'Europe/Vienna': 'AT', 'Europe/Dublin': 'IE', 'Europe/Helsinki': 'FI', 'Europe/Athens': 'GR', 'Europe/Luxembourg': 'LU', 'Europe/Bratislava': 'SK', 'Europe/Ljubljana': 'SI', 'Europe/Tallinn': 'EE', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Zagreb': 'HR', 'Europe/Malta': 'MT', 'Asia/Nicosia': 'CY', 'Europe/Zurich': 'CH', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Asia/Singapore': 'SG', 'Asia/Hong_Kong': 'HK', 'Asia/Shanghai': 'CN', 'Pacific/Auckland': 'NZ', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'America/Mexico_City': 'MX', 'America/Sao_Paulo': 'BR', 'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Detroit': 'US', 'America/Boise': 'US', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA', 'America/St_Johns': 'CA', 'America/Regina': 'CA', 'America/Montreal': 'CA' };
-        reg = TZ[tz] || (/^Australia\//.test(tz) ? 'AU' : /^America\/(Indiana|Kentucky|North_Dakota)\//.test(tz) ? 'US' : '');
-        if (!reg) { var nm = (navigator.language || '').match(/-([A-Za-z]{2})$/); reg = nm ? nm[1].toUpperCase() : 'ZZ'; }
+        auto = TZ[tz] || (/^Australia\//.test(tz) ? 'AU' : /^America\/(Indiana|Kentucky|North_Dakota)\//.test(tz) ? 'US' : '');
+        if (!auto) { var nm = (navigator.language || '').match(/-([A-Za-z]{2})$/); auto = nm ? nm[1].toUpperCase() : 'ZZ'; }
+        if (!reg) reg = auto;
       }
-    } catch (e) { reg = 'ZZ'; }
+    } catch (e) { if (!reg) reg = 'ZZ'; }
+    // Language: the visitor's own pick, else the language of the country they connect from, else the browser's.
+    // In a country with several languages the browser's language wins when it is one of them.
+    var OK = ['en', 'ko', 'de', 'fr', 'ja', 'es', 'it', 'zh', 'nl', 'pl', 'pt'];
+    var CL = { KR: 'ko', JP: 'ja', TW: 'zh', HK: 'zh en', MO: 'zh', DE: 'de', AT: 'de', LI: 'de', CH: 'de fr it', LU: 'fr de', FR: 'fr', MC: 'fr', BE: 'nl fr de', NL: 'nl', PL: 'pl', PT: 'pt', BR: 'pt', IT: 'it', SM: 'it', ES: 'es', MX: 'es', AR: 'es', CL: 'es', CO: 'es', PE: 'es', US: 'en', GB: 'en', IE: 'en', AU: 'en', NZ: 'en', SG: 'en', CA: 'en fr' };
+    function navLang() {
+      var full = (navigator.language || '').toLowerCase(), nav = full.slice(0, 2);
+      if (nav === 'zh' && !/hant|tw|hk|mo/.test(full)) nav = 'en';   // Traditional Chinese only
+      return OK.indexOf(nav) >= 0 ? nav : 'en';
+    }
+    window.sfLangFor = function (c) {
+      var l = (CL[c] || '').split(' '), nav = navLang();
+      return !l[0] ? nav : l.indexOf(nav) >= 0 ? nav : l[0];
+    };
+    var lang = 'en', lhow = 'auto';
+    try {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('sf-lang'); } catch (e) {}
+      if (OK.indexOf(q) >= 0) { lang = q; lhow = 'pick'; }
+      else if (OK.indexOf(saved) >= 0) { lang = saved; lhow = 'pick'; }
+      else lang = window.sfLangFor(auto);
+    } catch (e) {}
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-lang-how', lhow);
     var VATC = ' AT BE CY DE DK EE GR ES FI FR HR IE IT LT LU LV MT NL PL PT SE SI SK GB JP TW ';
     document.documentElement.setAttribute('data-region', reg);
     document.documentElement.setAttribute('data-region-how', how);
@@ -1588,14 +1600,17 @@
     try { var u = new URL(location.href); u.searchParams.set('region', region); history.replaceState(null, '', u); } catch (e) {}
   });
   // Ask the server which country this visit comes from (it answers with the country code only and stores nothing).
-  // Skipped when the visitor picked a region, or when the server already answered in this browser session.
-  if (root.getAttribute('data-region-how') === 'guess' && window.fetch) {
+  // Skipped when the server already answered in this browser session. A region or language the visitor picked is never changed.
+  var geoKnown = '';
+  try { geoKnown = sessionStorage.getItem('sf-geo') || ''; } catch (e) {}
+  if (!geoKnown && window.fetch) {
     var ctl = window.AbortController ? new AbortController() : null;
     if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
     fetch(GEO_URL, { credentials: 'omit', signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var c = d && /^[A-Z]{2}$/.test(d.c) ? d.c : '';
       if (!c) return;
       try { sessionStorage.setItem('sf-geo', c); } catch (e) {}
+      if (root.getAttribute('data-lang-how') === 'auto' && window.sfLangFor) { var gl = window.sfLangFor(c); if (gl !== curLang) apply(gl); }
       if (root.getAttribute('data-region-how') !== 'guess') return;
       root.setAttribute('data-region-how', 'geo');
       region = REGIONS[c] ? c : 'ZZ';
@@ -1624,6 +1639,7 @@
   langSel.addEventListener('change', function () {
       var lang = langSel.value;
       apply(lang);
+      root.setAttribute('data-lang-how', 'pick');
       try { localStorage.setItem('sf-lang', lang); } catch (e) {}
       try {
         var url = new URL(location.href);
